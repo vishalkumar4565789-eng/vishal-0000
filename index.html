@@ -5,17 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Instagram followers seller</title>
   <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1234567890');
-    fbq('track', 'PageView');
+    const DEFAULT_PIXEL_ID = '1234567890';
+    let pixelLoaded = false;
+
+    function loadMetaPixel(pixelId) {
+      const id = (pixelId || '').trim();
+      if (!id) return;
+      localStorage.setItem('connected_pixel_id', id);
+
+      if (!pixelLoaded) {
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        pixelLoaded = true;
+      }
+
+      fbq('init', id);
+      fbq('track', 'PageView');
+      updatePixelStatus(id);
+    }
+
+    function connectPixelFromInput() {
+      const input = document.getElementById('pixelInput');
+      if (!input || !input.value.trim()) return;
+      loadMetaPixel(input.value.trim());
+    }
+
+    function updatePixelStatus(id) {
+      const statusEl = document.getElementById('pixelStatus');
+      const inputEl = document.getElementById('pixelInput');
+      if (inputEl) inputEl.value = id;
+      if (statusEl) statusEl.textContent = 'Connected ID: ' + id;
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      const savedId = localStorage.getItem('connected_pixel_id') || DEFAULT_PIXEL_ID;
+      if (savedId) {
+        loadMetaPixel(savedId);
+      }
+    });
   </script>
   <style>
     body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#090d16;color:#fff;font-family:Arial,sans-serif;padding:20px;box-sizing:border-box}
-    .box{width:100%;max-width:340px;background:#131b2e;border:1px solid #22c55e;border-radius:18px;padding:28px 20px;text-align:center;box-sizing:border-box}
+    .box{width:100%;max-width:340px;background:#131b2e;border:1px solid #22c55e;border-radius:18px;padding:24px 20px;text-align:center;box-sizing:border-box}
+    .pixel-box{background:#090d16;border:1px solid #2b3a5c;border-radius:12px;padding:10px;margin-bottom:18px;font-size:12px;text-align:left}
+    .pixel-title{font-weight:700;color:#facc15}
+    .pixel-row{display:flex;gap:6px;margin-top:6px}
+    .pixel-input{flex:1;padding:8px 10px;border-radius:8px;border:1px solid #2b3a5c;background:#131b2e;color:#fff;font-size:12px;box-sizing:border-box}
+    .pixel-btn{padding:8px 12px;border-radius:8px;border:none;background:#22c55e;color:#06110a;font-weight:700;font-size:12px;cursor:pointer}
+    .pixel-status{color:#22c55e;margin-top:6px;font-size:11px}
     .logo{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:#22c55e;color:#06110a;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden}
     .logo img{width:100%;height:100%;object-fit:cover;display:block}
     .tag{font-size:15px;font-weight:700;color:#facc15;margin-bottom:8px}
@@ -25,7 +65,35 @@
 </head>
 <body>
   <div class="box">
-    <div class="logo">GF</div>
+    <div class="pixel-box">
+      <div class="pixel-title"><!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1538284758213970');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1538284758213970&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code --></div>
+      <div class="pixel-row">
+        <input type="text" id="pixelInput" class="pixel-input" placeholder="Yahan Pixel ID daalein">
+        <button type="button" class="pixel-btn" onclick="connectPixelFromInput()">Connect</button>
+      </div>
+      <div class="pixel-status" id="pixelStatus">Ready</div>
+    </div>
+
+    <div class="logo" id="logoBox">
+      <img src="" alt="https://i.ibb.co/YBLMCJx2/j-Vht-PMi8t4aq-Qvs-YXp-Sej-Kj42c-E2-KG9-UIcv-BUi-Ukhbpeh91-OEp-XPB-a-HUxy-As-QLASsy-ZRh-CQuqf-Nm-JVb-B3.jpg" id="logoImg" style="display:none;" onload="this.style.display='block'; document.getElementById('logoText').style.display='none';" onerror="this.style.display='none'; document.getElementById('logoText').style.display='flex';">
+      <span id="logoText">GF</span>
+    </div>
     <div class="tag">Instagram Followers Sell</div>
     <div class="brand">Instagram followers seller</div>
     <a class="btn" href="https://t.me/+0gZolj8DfMo3Mzdl" onclick="if(window.fbq){fbq('track','Lead');}">Join Telegram</a>
